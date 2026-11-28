@@ -1,12 +1,19 @@
 <!doctype html>
 <html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Назва кімнати</title><link rel="stylesheet" href="../../shared/base.css"><link rel="stylesheet" href="style.css"></head>
+<title>Кімната 5 — Серверна</title><link rel="stylesheet" href="../../shared/base.css"><link rel="stylesheet" href="style.css"></head>
 <body><main class="room">
-<p class="room-num" id="number"></p><h1>Назва кімнати</h1>
-<section id="scene"><p>Розстав папки за абеткою та прочитай цифри на корінцях.</p>
-<ul><li>Схеми — 3</li><li>Карти — 4</li><li>Акти — 1</li><li>Листи — 2</li></ul></section>
+<p class="room-num" id="number"></p><h1>Кімната 5 — Серверна</h1>
+<section id="scene">
+<p>Ви заходите в серверна-кімнату. На моніторі просить ввести код із трьох цифр, а поруч на стіні прикріплено три підказки:</p>
+<ul>
+<li>Перша цифра удвічі більша за третю.</li>
+<li>Третя цифра — найменше парне натуральне число (крім 0).</li>
+<li>Друга цифра дорівнює сумі першої та третьої.</li>
+</ul>
+<p>Який код від дверей?</p>
+</section>
 <form id="lock"><label for="answer">Код дверей</label><br>
 <input id="answer" name="answer" required autocomplete="off">
 <button class="btn" type="submit">Перевірити</button></form>
-<p id="message" role="status"></p><p id="hint" hidden>Почни з папки «Акти».</p>
+<p id="message" role="status"></p><p id="hint" hidden>Почни з третьої цифри: найменше парне число після нуля — це 2.</p>
 </main><script src="script.js"></script></body></html>
