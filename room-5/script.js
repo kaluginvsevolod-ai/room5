@@ -1,6 +1,6 @@
 const number = 5;
 const next = "../room-6/index.html";
-const answerHash = "ВСТАВЬ_СЮДА_ХЕШ_ДЛЯ_462";
+const answerHash = "ВСТАВЬ_СЮДА_ХЕШ_ДЛЯ_739";
 
 const numEl = document.getElementById("number");
 const form = document.getElementById("lock");
@@ -28,7 +28,7 @@ form.addEventListener("submit", async (event) => {
   const userHash = await sha256Hex(input.value);
 
   if (userHash === answerHash.trim().toLowerCase()) {
-    message.textContent = "Код правильний! Переходимо далі...";
+    message.textContent = "Доступ відкрито! Переходимо далі...";
     window.location.href = next;
   } else {
     wrongCount += 1;
