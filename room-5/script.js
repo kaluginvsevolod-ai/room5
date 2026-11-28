@@ -1,23 +1,43 @@
-const number = 0;
-const next = "../finale/index.html";
-const answerHash = "e81d47bc1914daacdfe3670959ae7f749fd47976471fc68ed00041f6150c80b6";
+const number = 5;
+const next = "../room-6/index.html";
+const answerHash = "ВСТАВЬ_СЮДА_ХЕШ_ДЛЯ_462";
 
-const form = document.querySelector("#lock");
-const message = document.querySelector("#message");
-let mistakes = 0;
-document.querySelector("#number").textContent = "Кімната " + number;
+const numEl = document.getElementById("number");
+const form = document.getElementById("lock");
+const input = document.getElementById("answer");
+const message = document.getElementById("message");
+const hint = document.getElementById("hint");
+
+if (numEl) {
+  numEl.textContent = "Кімната " + number;
+}
+
+let wrongCount = 0;
+
+async function sha256Hex(text) {
+  const clean = text.trim().toLowerCase();
+  const data = new TextEncoder().encode(clean);
+  const hashBuffer = await crypto.subtle.digest("SHA-256", data);
+  const hashArray = Array.from(new Uint8Array(hashBuffer));
+  return hashArray.map((b) => b.toString(16).padStart(2, "0")).join("");
+}
 
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
-  const answer = form.elements.answer.value.trim().toLowerCase();
-  const bytes = new TextEncoder().encode(answer);
-  const digest = await crypto.subtle.digest("SHA-256", bytes);
-  const hash = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, "0")).join("");
-  if (hash === answerHash) {
+
+  const userHash = await sha256Hex(input.value);
+
+  if (userHash === answerHash.trim().toLowerCase()) {
+    message.textContent = "Код правильний! Переходимо далі...";
     window.location.href = next;
-    return;
+  } else {
+    wrongCount += 1;
+    message.textContent = "Невірний код. Спробуйте ще раз.";
+    input.value = "";
+    input.focus();
+
+    if (wrongCount >= 3 && hint) {
+      hint.hidden = false;
+    }
   }
-  message.textContent = "Код не підійшов. Спробуй ще раз.";
-  mistakes += 1;
-  if (mistakes >= 3) document.querySelector("#hint").hidden = false;
 });
