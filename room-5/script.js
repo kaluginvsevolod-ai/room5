@@ -1,6 +1,6 @@
 const number = 5;
 const next = "../room-6/index.html";
-const answerHash = "ВСТАВЬ_СЮДА_ХЕШ_ДЛЯ_739";
+const answerHash = 40962624bfc236888ff8a68a74b0c30166b7245423520bb28196b67f57d5e332
 
 const numEl = document.getElementById("number");
 const form = document.getElementById("lock");
